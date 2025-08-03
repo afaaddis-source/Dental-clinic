@@ -58,11 +58,12 @@ def finance():
         Invoice.status.in_(['UNPAID', 'PARTIAL'])
     ).join(Patient).all()
     
-    # Calculate monthly revenue
+    # Calculate monthly revenue (PostgreSQL compatible)
     monthly_revenue = db.session.query(
-        db.func.strftime('%Y-%m', Payment.paid_at).label('month'),
+        db.func.to_char(Payment.paid_at, 'YYYY-MM').label('month'),
         db.func.sum(Payment.amount).label('revenue')
-    ).group_by(db.func.strftime('%Y-%m', Payment.paid_at)).all()
+    ).filter(Payment.status == 'paid'
+    ).group_by(db.func.to_char(Payment.paid_at, 'YYYY-MM')).all()
     
     return render_template('finance.html', 
                          outstanding_invoices=outstanding_invoices,
