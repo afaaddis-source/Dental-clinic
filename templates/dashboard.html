@@ -13,7 +13,8 @@
 <!-- Statistics Cards -->
 <div class="row mb-4">
     <div class="col-md-4 mb-3">
-        <div class="stats-card primary">
+        <div class="stats-card primary hover-lift">
+            <i class="fas fa-users stats-icon"></i>
             <div class="text-center">
                 <div class="stats-number">{{ total_patients }}</div>
                 <div class="stats-label">{{ _('Total Patients') }}</div>
@@ -21,7 +22,8 @@
         </div>
     </div>
     <div class="col-md-4 mb-3">
-        <div class="stats-card accent">
+        <div class="stats-card accent hover-lift">
+            <i class="fas fa-calendar-check stats-icon"></i>
             <div class="text-center">
                 <div class="stats-number">{{ total_appointments }}</div>
                 <div class="stats-label">{{ _('Total Appointments') }}</div>
@@ -29,7 +31,8 @@
         </div>
     </div>
     <div class="col-md-4 mb-3">
-        <div class="stats-card warning">
+        <div class="stats-card warning hover-lift">
+            <i class="fas fa-exclamation-triangle stats-icon"></i>
             <div class="text-center">
                 <div class="stats-number">{{ pending_invoices }}</div>
                 <div class="stats-label">{{ _('Pending Invoices') }}</div>
