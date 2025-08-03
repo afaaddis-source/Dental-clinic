@@ -1,0 +1,394 @@
+{% extends "base.html" %}
+
+{% block title %}{{ patient.full_name }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<!-- Patient Header -->
+<div class="row mb-4">
+    <div class="col">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="text-primary mb-1">{{ patient.full_name }}</h1>
+                <p class="text-muted mb-0">
+                    {{ _('Civil ID') }}: {{ patient.civil_id }} | 
+                    {{ _('Phone') }}: {{ patient.phone or _('Not provided') }}
+                </p>
+            </div>
+            <div>
+                <button class="btn btn-accent me-2" data-bs-toggle="modal" data-bs-target="#addVisitModal">
+                    <i class="fas fa-plus me-1"></i>{{ _('Add Visit') }}
+                </button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createInvoiceModal">
+                    <i class="fas fa-file-invoice me-1"></i>{{ _('Create Invoice') }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Patient Info Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-user fa-2x text-primary mb-2"></i>
+                <h6>{{ _('Date of Birth') }}</h6>
+                <p class="mb-0">{{ patient.dob.strftime('%Y-%m-%d') if patient.dob else _('Not provided') }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-venus-mars fa-2x text-accent mb-2"></i>
+                <h6>{{ _('Gender') }}</h6>
+                <p class="mb-0">{{ _(patient.gender.title()) if patient.gender else _('Not provided') }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-calendar fa-2x text-primary mb-2"></i>
+                <h6>{{ _('Total Visits') }}</h6>
+                <p class="mb-0">{{ visits|length }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-file-invoice fa-2x text-accent mb-2"></i>
+                <h6>{{ _('Total Invoices') }}</h6>
+                <p class="mb-0">{{ invoices|length }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs" id="patientTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="visits-tab" data-bs-toggle="tab" data-bs-target="#visits" type="button">
+            <i class="fas fa-notes-medical me-1"></i>{{ _('Visits') }}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="invoices-tab" data-bs-toggle="tab" data-bs-target="#invoices-pane" type="button">
+            <i class="fas fa-file-invoice me-1"></i>{{ _('Invoices') }}
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="patientTabsContent">
+    <!-- Visits Tab -->
+    <div class="tab-pane fade show active" id="visits" role="tabpanel">
+        <div class="card">
+            <div class="card-body">
+                {% if visits %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>{{ _('Date') }}</th>
+                                    <th>{{ _('Service Summary') }}</th>
+                                    <th>{{ _('Doctor Notes') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for visit in visits %}
+                                <tr>
+                                    <td>{{ visit.visit_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>{{ visit.service_summary or _('No summary') }}</td>
+                                    <td>{{ visit.doctor_notes or _('No notes') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-notes-medical fa-3x text-muted mb-3"></i>
+                        <h4 class="text-muted">{{ _('No visits recorded') }}</h4>
+                        <p class="text-muted">{{ _('Start by adding the first visit for this patient') }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoices Tab -->
+    <div class="tab-pane fade" id="invoices-pane" role="tabpanel">
+        <div class="card">
+            <div class="card-body">
+                {% if invoices %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>{{ _('Invoice #') }}</th>
+                                    <th>{{ _('Date') }}</th>
+                                    <th>{{ _('Total') }}</th>
+                                    <th>{{ _('Status') }}</th>
+                                    <th>{{ _('Actions') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for invoice in invoices %}
+                                <tr>
+                                    <td>#{{ invoice.id }}</td>
+                                    <td>{{ invoice.issued_at.strftime('%Y-%m-%d') }}</td>
+                                    <td>${{ invoice.total }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ invoice.status.lower() }}">
+                                            {{ _(invoice.status) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if invoice.status != 'PAID' %}
+                                        <button class="btn btn-sm btn-accent" 
+                                                onclick="addPayment({{ invoice.id }}, {{ invoice.total }})">
+                                            {{ _('Add Payment') }}
+                                        </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-file-invoice fa-3x text-muted mb-3"></i>
+                        <h4 class="text-muted">{{ _('No invoices created') }}</h4>
+                        <p class="text-muted">{{ _('Create the first invoice for this patient') }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Visit Modal -->
+<div class="modal fade" id="addVisitModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ _('Add New Visit') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form class="modal-form ajax-form" action="/api/visits" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" name="patient_id" value="{{ patient.id }}">
+                    
+                    <div class="mb-3">
+                        <label for="service_summary" class="form-label">{{ _('Service Summary') }} *</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="service_summary" 
+                               name="service_summary" 
+                               required
+                               placeholder="{{ _('Brief description of services provided') }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="doctor_notes" class="form-label">{{ _('Doctor Notes') }}</label>
+                        <textarea class="form-control" 
+                                  id="doctor_notes" 
+                                  name="doctor_notes" 
+                                  rows="4"
+                                  placeholder="{{ _('Detailed notes about the visit') }}"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ _('Save Visit') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Create Invoice Modal -->
+<div class="modal fade" id="createInvoiceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ _('Create New Invoice') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form class="modal-form ajax-form" action="/api/invoices" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" name="patient_id" value="{{ patient.id }}">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ _('Select Services') }} *</label>
+                        {% for service in services %}
+                        <div class="form-check">
+                            <input class="form-check-input service-checkbox" 
+                                   type="checkbox" 
+                                   name="services" 
+                                   value="{{ service.id }}" 
+                                   data-price="{{ service.price }}"
+                                   id="service_{{ service.id }}">
+                            <label class="form-check-label" for="service_{{ service.id }}">
+                                {{ service.name_en if get_locale() == 'en' else service.name_ar }} - ${{ service.price }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mt-3 p-3 bg-light rounded">
+                        <strong>{{ _('Total') }}: $<span id="invoice-total">0.00</span></strong>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ _('Create Invoice') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Payment Modal -->
+<div class="modal fade" id="addPaymentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ _('Add Payment') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form class="modal-form ajax-form" action="/api/payments" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" id="payment-invoice-id" name="invoice_id">
+                    
+                    <div class="mb-3">
+                        <label for="payment-amount" class="form-label">{{ _('Amount') }} *</label>
+                        <input type="number" 
+                               class="form-control" 
+                               id="payment-amount" 
+                               name="amount" 
+                               step="0.01" 
+                               min="0.01" 
+                               required>
+                        <div class="form-text">{{ _('Maximum') }}: $<span id="max-payment">0.00</span></div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="payment-method" class="form-label">{{ _('Payment Method') }}</label>
+                        <select class="form-control" id="payment-method" name="method">
+                            <option value="cash">{{ _('Cash') }}</option>
+                            <option value="card">{{ _('Credit/Debit Card') }}</option>
+                            <option value="transfer">{{ _('Bank Transfer') }}</option>
+                            <option value="check">{{ _('Check') }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ _('Record Payment') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Calculate invoice total
+document.querySelectorAll('.service-checkbox').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        let total = 0;
+        document.querySelectorAll('.service-checkbox:checked').forEach(cb => {
+            total += parseFloat(cb.dataset.price);
+        });
+        document.getElementById('invoice-total').textContent = total.toFixed(2);
+    });
+});
+
+// Add payment function
+function addPayment(invoiceId, maxAmount) {
+    document.getElementById('payment-invoice-id').value = invoiceId;
+    document.getElementById('payment-amount').max = maxAmount;
+    document.getElementById('max-payment').textContent = maxAmount.toFixed(2);
+    
+    const modal = new bootstrap.Modal(document.getElementById('addPaymentModal'));
+    modal.show();
+}
+
+// Handle form submissions with JSON data
+document.querySelectorAll('form[action="/api/invoices"]').forEach(form => {
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const services = [];
+        
+        document.querySelectorAll('.service-checkbox:checked').forEach(cb => {
+            services.push(parseInt(cb.value));
+        });
+        
+        if (services.length === 0) {
+            window.dentalApp.showToast('{{ _("Please select at least one service") }}', 'warning');
+            return;
+        }
+        
+        const data = {
+            patient_id: parseInt(formData.get('patient_id')),
+            services: services
+        };
+        
+        try {
+            const response = await fetch(this.action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                window.dentalApp.showToast(result.message, 'success');
+                bootstrap.Modal.getInstance(this.closest('.modal')).hide();
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                window.dentalApp.showToast(result.error, 'danger');
+            }
+        } catch (error) {
+            window.dentalApp.showToast('{{ _("Error creating invoice") }}', 'danger');
+        }
+    });
+});
+
+document.querySelectorAll('form[action="/api/visits"], form[action="/api/payments"]').forEach(form => {
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+        
+        try {
+            const response = await fetch(this.action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                window.dentalApp.showToast(result.message, 'success');
+                bootstrap.Modal.getInstance(this.closest('.modal')).hide();
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                window.dentalApp.showToast(result.error, 'danger');
+            }
+        } catch (error) {
+            window.dentalApp.showToast('{{ _("Error processing request") }}', 'danger');
+        }
+    });
+});
+</script>
+{% endblock %}

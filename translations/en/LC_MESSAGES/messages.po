@@ -1,0 +1,424 @@
+# English translations for Dental Clinic Management System.
+# Copyright (C) 2024 Dental Clinic Management System
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2024-08-03 12:00+0000\n"
+"PO-Revision-Date: 2024-08-03 12:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.12.1\n"
+
+msgid "Dental Clinic Management System"
+msgstr "Dental Clinic Management System"
+
+msgid "All rights reserved."
+msgstr "All rights reserved."
+
+msgid "Book Appointment"
+msgstr "Book Appointment"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Finance"
+msgstr "Finance"
+
+msgid "Staff Login"
+msgstr "Staff Login"
+
+msgid "Logout"
+msgstr "Logout"
+
+msgid "Login successful"
+msgstr "Login successful"
+
+msgid "Invalid username or password"
+msgstr "Invalid username or password"
+
+msgid "You have been logged out"
+msgstr "You have been logged out"
+
+msgid "Welcome to the clinic management dashboard"
+msgstr "Welcome to the clinic management dashboard"
+
+msgid "Total Patients"
+msgstr "Total Patients"
+
+msgid "Total Appointments"
+msgstr "Total Appointments"
+
+msgid "Pending Invoices"
+msgstr "Pending Invoices"
+
+msgid "Quick Patient Search"
+msgstr "Quick Patient Search"
+
+msgid "Enter Civil ID"
+msgstr "Enter Civil ID"
+
+msgid "Quick Actions"
+msgstr "Quick Actions"
+
+msgid "New Appointment"
+msgstr "New Appointment"
+
+msgid "View Finance"
+msgstr "View Finance"
+
+msgid "Today's Appointments"
+msgstr "Today's Appointments"
+
+msgid "No appointments today"
+msgstr "No appointments today"
+
+msgid "All clear for today!"
+msgstr "All clear for today!"
+
+msgid "View Patient"
+msgstr "View Patient"
+
+msgid "Book New Appointment"
+msgstr "Book New Appointment"
+
+msgid "Step 1: Patient Information"
+msgstr "Step 1: Patient Information"
+
+msgid "Civil ID"
+msgstr "Civil ID"
+
+msgid "Enter Civil ID to lookup existing patient"
+msgstr "Enter Civil ID to lookup existing patient"
+
+msgid "Enter Civil ID to check if patient exists"
+msgstr "Enter Civil ID to check if patient exists"
+
+msgid "Full Name"
+msgstr "Full Name"
+
+msgid "Phone Number"
+msgstr "Phone Number"
+
+msgid "Date of Birth"
+msgstr "Date of Birth"
+
+msgid "Gender"
+msgstr "Gender"
+
+msgid "Select Gender"
+msgstr "Select Gender"
+
+msgid "Male"
+msgstr "Male"
+
+msgid "Female"
+msgstr "Female"
+
+msgid "Step 2: Select Service"
+msgstr "Step 2: Select Service"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Select a service"
+msgstr "Select a service"
+
+msgid "Step 3: Select Date & Time"
+msgstr "Step 3: Select Date & Time"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Available: Saturday to Thursday"
+msgstr "Available: Saturday to Thursday"
+
+msgid "Available Time Slots"
+msgstr "Available Time Slots"
+
+msgid "Step 4: Additional Information"
+msgstr "Step 4: Additional Information"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Any additional notes or special requirements"
+msgstr "Any additional notes or special requirements"
+
+msgid "Clinic is closed on Fridays"
+msgstr "Clinic is closed on Fridays"
+
+msgid "Selected service price"
+msgstr "Selected service price"
+
+msgid "Not provided"
+msgstr "Not provided"
+
+msgid "Add Visit"
+msgstr "Add Visit"
+
+msgid "Create Invoice"
+msgstr "Create Invoice"
+
+msgid "Visits"
+msgstr "Visits"
+
+msgid "Invoices"
+msgstr "Invoices"
+
+msgid "Service Summary"
+msgstr "Service Summary"
+
+msgid "Doctor Notes"
+msgstr "Doctor Notes"
+
+msgid "No summary"
+msgstr "No summary"
+
+msgid "No notes"
+msgstr "No notes"
+
+msgid "No visits recorded"
+msgstr "No visits recorded"
+
+msgid "Start by adding the first visit for this patient"
+msgstr "Start by adding the first visit for this patient"
+
+msgid "Invoice #"
+msgstr "Invoice #"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Add Payment"
+msgstr "Add Payment"
+
+msgid "UNPAID"
+msgstr "UNPAID"
+
+msgid "PARTIAL"
+msgstr "PARTIAL"
+
+msgid "PAID"
+msgstr "PAID"
+
+msgid "No invoices created"
+msgstr "No invoices created"
+
+msgid "Create the first invoice for this patient"
+msgstr "Create the first invoice for this patient"
+
+msgid "Add New Visit"
+msgstr "Add New Visit"
+
+msgid "Brief description of services provided"
+msgstr "Brief description of services provided"
+
+msgid "Detailed notes about the visit"
+msgstr "Detailed notes about the visit"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Save Visit"
+msgstr "Save Visit"
+
+msgid "Create New Invoice"
+msgstr "Create New Invoice"
+
+msgid "Select Services"
+msgstr "Select Services"
+
+msgid "Please select at least one service"
+msgstr "Please select at least one service"
+
+msgid "Amount"
+msgstr "Amount"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Payment Method"
+msgstr "Payment Method"
+
+msgid "Cash"
+msgstr "Cash"
+
+msgid "Credit/Debit Card"
+msgstr "Credit/Debit Card"
+
+msgid "Bank Transfer"
+msgstr "Bank Transfer"
+
+msgid "Check"
+msgstr "Check"
+
+msgid "Record Payment"
+msgstr "Record Payment"
+
+msgid "Error creating invoice"
+msgstr "Error creating invoice"
+
+msgid "Error processing request"
+msgstr "Error processing request"
+
+msgid "Finance Dashboard"
+msgstr "Finance Dashboard"
+
+msgid "Track revenue, payments, and outstanding invoices"
+msgstr "Track revenue, payments, and outstanding invoices"
+
+msgid "Export CSV"
+msgstr "Export CSV"
+
+msgid "Monthly Revenue"
+msgstr "Monthly Revenue"
+
+msgid "Summary"
+msgstr "Summary"
+
+msgid "Total Revenue"
+msgstr "Total Revenue"
+
+msgid "Outstanding Invoices"
+msgstr "Outstanding Invoices"
+
+msgid "Outstanding Amount"
+msgstr "Outstanding Amount"
+
+msgid "Patient"
+msgstr "Patient"
+
+msgid "Paid Amount"
+msgstr "Paid Amount"
+
+msgid "Balance"
+msgstr "Balance"
+
+msgid "All invoices are paid!"
+msgstr "All invoices are paid!"
+
+msgid "No outstanding invoices at the moment."
+msgstr "No outstanding invoices at the moment."
+
+msgid "Error processing payment"
+msgstr "Error processing payment"
+
+msgid "No data to export"
+msgstr "No data to export"
+
+msgid "Finance report exported successfully"
+msgstr "Finance report exported successfully"
+
+msgid "Appointment Confirmed"
+msgstr "Appointment Confirmed"
+
+msgid "Your appointment has been successfully booked!"
+msgstr "Your appointment has been successfully booked!"
+
+msgid "Please save the details below for your records"
+msgstr "Please save the details below for your records"
+
+msgid "Time"
+msgstr "Time"
+
+msgid "Appointment Reference"
+msgstr "Appointment Reference"
+
+msgid "Please reference this number when calling the clinic"
+msgstr "Please reference this number when calling the clinic"
+
+msgid "Additional Notes"
+msgstr "Additional Notes"
+
+msgid "Important Information"
+msgstr "Important Information"
+
+msgid "Please arrive 15 minutes before your appointment time"
+msgstr "Please arrive 15 minutes before your appointment time"
+
+msgid "Bring a valid ID and any relevant medical records"
+msgstr "Bring a valid ID and any relevant medical records"
+
+msgid "If you need to reschedule, please call us at least 24 hours in advance"
+msgstr "If you need to reschedule, please call us at least 24 hours in advance"
+
+msgid "Late arrivals may result in appointment rescheduling"
+msgstr "Late arrivals may result in appointment rescheduling"
+
+msgid "Clinic Contact Information"
+msgstr "Clinic Contact Information"
+
+msgid "Phone"
+msgstr "Phone"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Address"
+msgstr "Address"
+
+msgid "123 Medical Street, Kuwait City"
+msgstr "123 Medical Street, Kuwait City"
+
+msgid "Print Details"
+msgstr "Print Details"
+
+msgid "Book Another Appointment"
+msgstr "Book Another Appointment"
+
+msgid "Back to Home"
+msgstr "Back to Home"
+
+msgid "This appointment has been automatically added to the clinic calendar"
+msgstr "This appointment has been automatically added to the clinic calendar"
+
+msgid "Appointment confirmed successfully!"
+msgstr "Appointment confirmed successfully!"
+
+msgid "Appointment Confirmation"
+msgstr "Appointment Confirmation"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Enter your username"
+msgstr "Enter your username"
+
+msgid "Enter your password"
+msgstr "Enter your password"
+
+msgid "Login"
+msgstr "Login"
+
+msgid "Authorized staff only"
+msgstr "Authorized staff only"
+
+msgid "Contact administrator for access"
+msgstr "Contact administrator for access"
+
+msgid "Demo Credentials"
+msgstr "Demo Credentials"
+
+msgid "(Change in production via environment variables)"
+msgstr "(Change in production via environment variables)"
+
+msgid "Logging in..."
+msgstr "Logging in..."

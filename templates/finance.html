@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Finance Dashboard') }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="text-primary">
+            <i class="fas fa-chart-line me-2"></i>{{ _('Finance Dashboard') }}
+        </h1>
+        <p class="text-muted">{{ _('Track revenue, payments, and outstanding invoices') }}</p>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-accent" onclick="exportFinanceData()">
+            <i class="fas fa-download me-1"></i>{{ _('Export CSV') }}
+        </button>
+    </div>
+</div>
+
+<!-- Revenue Chart -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>{{ _('Monthly Revenue') }}
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" 
+                        data-monthly-revenue="{{ monthly_revenue|tojson }}"
+                        width="400" 
+                        height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calculator me-2"></i>{{ _('Summary') }}
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-12 mb-3">
+                        <div class="p-3 bg-primary text-white rounded">
+                            <h4 class="mb-1">${{ '{:,.2f}'.format(monthly_revenue|sum(attribute='1')|default(0)) }}</h4>
+                            <small>{{ _('Total Revenue') }}</small>
+                        </div>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <div class="p-3 bg-warning text-white rounded">
+                            <h4 class="mb-1">{{ outstanding_invoices|length }}</h4>
+                            <small>{{ _('Outstanding Invoices') }}</small>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="p-3 bg-danger text-white rounded">
+                            <h4 class="mb-1">${{ '{:,.2f}'.format(outstanding_invoices|sum(attribute='total')|default(0)) }}</h4>
+                            <small>{{ _('Outstanding Amount') }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Outstanding Invoices -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ _('Outstanding Invoices') }}
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if outstanding_invoices %}
+            <div class="table-responsive">
+                <table class="table table-hover" id="invoicesTable">
+                    <thead>
+                        <tr>
+                            <th>{{ _('Invoice #') }}</th>
+                            <th>{{ _('Patient') }}</th>
+                            <th>{{ _('Civil ID') }}</th>
+                            <th>{{ _('Date') }}</th>
+                            <th>{{ _('Total') }}</th>
+                            <th>{{ _('Status') }}</th>
+                            <th>{{ _('Paid Amount') }}</th>
+                            <th>{{ _('Balance') }}</th>
+                            <th>{{ _('Actions') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for invoice in outstanding_invoices %}
+                        {% set paid_amount = invoice.payments|sum(attribute='amount')|default(0) %}
+                        {% set balance = invoice.total - paid_amount %}
+                        <tr>
+                            <td>#{{ invoice.id }}</td>
+                            <td>
+                                <a href="{{ url_for('main.patient_profile', patient_id=invoice.patient.id) }}" 
+                                   class="text-decoration-none">
+                                    {{ invoice.patient.full_name }}
+                                </a>
+                            </td>
+                            <td>{{ invoice.patient.civil_id }}</td>
+                            <td>{{ invoice.issued_at.strftime('%Y-%m-%d') }}</td>
+                            <td>${{ '{:,.2f}'.format(invoice.total) }}</td>
+                            <td>
+                                <span class="badge badge-{{ invoice.status.lower() }}">
+                                    {{ _(invoice.status) }}
+                                </span>
+                            </td>
+                            <td>${{ '{:,.2f}'.format(paid_amount) }}</td>
+                            <td>
+                                <strong class="text-danger">${{ '{:,.2f}'.format(balance) }}</strong>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-accent" 
+                                        onclick="addPayment({{ invoice.id }}, {{ balance }})">
+                                    <i class="fas fa-plus me-1"></i>{{ _('Add Payment') }}
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                <h4 class="text-success">{{ _('All invoices are paid!') }}</h4>
+                <p class="text-muted">{{ _('No outstanding invoices at the moment.') }}</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Add Payment Modal -->
+<div class="modal fade" id="addPaymentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ _('Add Payment') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="payment-form">
+                <div class="modal-body">
+                    <input type="hidden" id="payment-invoice-id" name="invoice_id">
+                    
+                    <div class="mb-3">
+                        <label for="payment-amount" class="form-label">{{ _('Amount') }} *</label>
+                        <input type="number" 
+                               class="form-control" 
+                               id="payment-amount" 
+                               name="amount" 
+                               step="0.01" 
+                               min="0.01" 
+                               required>
+                        <div class="form-text">{{ _('Maximum') }}: $<span id="max-payment">0.00</span></div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="payment-method" class="form-label">{{ _('Payment Method') }}</label>
+                        <select class="form-control" id="payment-method" name="method">
+                            <option value="cash">{{ _('Cash') }}</option>
+                            <option value="card">{{ _('Credit/Debit Card') }}</option>
+                            <option value="transfer">{{ _('Bank Transfer') }}</option>
+                            <option value="check">{{ _('Check') }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ _('Record Payment') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Initialize revenue chart
+document.addEventListener('DOMContentLoaded', function() {
+    const canvas = document.getElementById('revenueChart');
+    const monthlyData = JSON.parse(canvas.dataset.monthlyRevenue);
+    
+    const ctx = canvas.getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: monthlyData.map(item => item[0]),
+            datasets: [{
+                label: '{{ _("Monthly Revenue") }}',
+                data: monthlyData.map(item => item[1]),
+                borderColor: 'var(--primary)',
+                backgroundColor: 'rgba(0, 102, 204, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toFixed(2);
+                        }
+                    }
+                }
+            },
+            elements: {
+                point: {
+                    radius: 6,
+                    hoverRadius: 8
+                }
+            }
+        }
+    });
+});
+
+// Add payment function
+function addPayment(invoiceId, maxAmount) {
+    document.getElementById('payment-invoice-id').value = invoiceId;
+    document.getElementById('payment-amount').max = maxAmount;
+    document.getElementById('max-payment').textContent = maxAmount.toFixed(2);
+    
+    const modal = new bootstrap.Modal(document.getElementById('addPaymentModal'));
+    modal.show();
+}
+
+// Handle payment form submission
+document.getElementById('payment-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    try {
+        const response = await fetch('/api/payments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            window.dentalApp.showToast(result.message, 'success');
+            bootstrap.Modal.getInstance(document.getElementById('addPaymentModal')).hide();
+            setTimeout(() => window.location.reload(), 500);
+        } else {
+            window.dentalApp.showToast(result.error, 'danger');
+        }
+    } catch (error) {
+        window.dentalApp.showToast('{{ _("Error processing payment") }}', 'danger');
+    }
+});
+
+// Export finance data
+function exportFinanceData() {
+    const table = document.getElementById('invoicesTable');
+    if (!table) {
+        window.dentalApp.showToast('{{ _("No data to export") }}', 'warning');
+        return;
+    }
+    
+    let csv = '';
+    
+    // Headers
+    const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+    csv += headers.join(',') + '\n';
+    
+    // Rows
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    rows.forEach(row => {
+        const cells = Array.from(row.querySelectorAll('td')).slice(0, -1); // Exclude actions column
+        const rowData = cells.map(cell => {
+            let text = cell.textContent.trim();
+            // Remove extra whitespace and newlines
+            text = text.replace(/\s+/g, ' ');
+            // Escape quotes
+            text = text.replace(/"/g, '""');
+            // Wrap in quotes if contains comma
+            if (text.includes(',')) {
+                text = `"${text}"`;
+            }
+            return text;
+        });
+        csv += rowData.join(',') + '\n';
+    });
+    
+    // Download
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `finance_report_${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+    
+    window.dentalApp.showToast('{{ _("Finance report exported successfully") }}', 'success');
+}
+</script>
+{% endblock %}

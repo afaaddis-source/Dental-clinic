@@ -1,0 +1,424 @@
+# Arabic translations for Dental Clinic Management System.
+# Copyright (C) 2024 Dental Clinic Management System
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2024-08-03 12:00+0000\n"
+"PO-Revision-Date: 2024-08-03 12:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ar\n"
+"Language-Team: ar <LL@li.org>\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.12.1\n"
+
+msgid "Dental Clinic Management System"
+msgstr "نظام إدارة عيادة الأسنان"
+
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+msgid "Book Appointment"
+msgstr "حجز موعد"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Finance"
+msgstr "المالية"
+
+msgid "Staff Login"
+msgstr "تسجيل دخول الموظفين"
+
+msgid "Logout"
+msgstr "تسجيل خروج"
+
+msgid "Login successful"
+msgstr "تم تسجيل الدخول بنجاح"
+
+msgid "Invalid username or password"
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة"
+
+msgid "You have been logged out"
+msgstr "تم تسجيل خروجك"
+
+msgid "Welcome to the clinic management dashboard"
+msgstr "مرحباً بك في لوحة تحكم إدارة العيادة"
+
+msgid "Total Patients"
+msgstr "إجمالي المرضى"
+
+msgid "Total Appointments"
+msgstr "إجمالي المواعيد"
+
+msgid "Pending Invoices"
+msgstr "الفواتير المعلقة"
+
+msgid "Quick Patient Search"
+msgstr "البحث السريع عن مريض"
+
+msgid "Enter Civil ID"
+msgstr "أدخل الرقم المدني"
+
+msgid "Quick Actions"
+msgstr "إجراءات سريعة"
+
+msgid "New Appointment"
+msgstr "موعد جديد"
+
+msgid "View Finance"
+msgstr "عرض المالية"
+
+msgid "Today's Appointments"
+msgstr "مواعيد اليوم"
+
+msgid "No appointments today"
+msgstr "لا توجد مواعيد اليوم"
+
+msgid "All clear for today!"
+msgstr "كل شيء واضح لهذا اليوم!"
+
+msgid "View Patient"
+msgstr "عرض المريض"
+
+msgid "Book New Appointment"
+msgstr "حجز موعد جديد"
+
+msgid "Step 1: Patient Information"
+msgstr "الخطوة 1: معلومات المريض"
+
+msgid "Civil ID"
+msgstr "الرقم المدني"
+
+msgid "Enter Civil ID to lookup existing patient"
+msgstr "أدخل الرقم المدني للبحث عن مريض موجود"
+
+msgid "Enter Civil ID to check if patient exists"
+msgstr "أدخل الرقم المدني للتحقق من وجود المريض"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+msgid "Date of Birth"
+msgstr "تاريخ الميلاد"
+
+msgid "Gender"
+msgstr "الجنس"
+
+msgid "Select Gender"
+msgstr "اختر الجنس"
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "Step 2: Select Service"
+msgstr "الخطوة 2: اختيار الخدمة"
+
+msgid "Service"
+msgstr "الخدمة"
+
+msgid "Select a service"
+msgstr "اختر خدمة"
+
+msgid "Step 3: Select Date & Time"
+msgstr "الخطوة 3: اختيار التاريخ والوقت"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Available: Saturday to Thursday"
+msgstr "متاح: من السبت إلى الخميس"
+
+msgid "Available Time Slots"
+msgstr "الأوقات المتاحة"
+
+msgid "Step 4: Additional Information"
+msgstr "الخطوة 4: معلومات إضافية"
+
+msgid "Notes"
+msgstr "ملاحظات"
+
+msgid "Any additional notes or special requirements"
+msgstr "أي ملاحظات إضافية أو متطلبات خاصة"
+
+msgid "Clinic is closed on Fridays"
+msgstr "العيادة مغلقة أيام الجمعة"
+
+msgid "Selected service price"
+msgstr "سعر الخدمة المحددة"
+
+msgid "Not provided"
+msgstr "غير متوفر"
+
+msgid "Add Visit"
+msgstr "إضافة زيارة"
+
+msgid "Create Invoice"
+msgstr "إنشاء فاتورة"
+
+msgid "Visits"
+msgstr "الزيارات"
+
+msgid "Invoices"
+msgstr "الفواتير"
+
+msgid "Service Summary"
+msgstr "ملخص الخدمة"
+
+msgid "Doctor Notes"
+msgstr "ملاحظات الطبيب"
+
+msgid "No summary"
+msgstr "لا يوجد ملخص"
+
+msgid "No notes"
+msgstr "لا توجد ملاحظات"
+
+msgid "No visits recorded"
+msgstr "لم يتم تسجيل زيارات"
+
+msgid "Start by adding the first visit for this patient"
+msgstr "ابدأ بإضافة الزيارة الأولى لهذا المريض"
+
+msgid "Invoice #"
+msgstr "رقم الفاتورة"
+
+msgid "Total"
+msgstr "المجموع"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Add Payment"
+msgstr "إضافة دفعة"
+
+msgid "UNPAID"
+msgstr "غير مدفوع"
+
+msgid "PARTIAL"
+msgstr "مدفوع جزئياً"
+
+msgid "PAID"
+msgstr "مدفوع"
+
+msgid "No invoices created"
+msgstr "لم يتم إنشاء فواتير"
+
+msgid "Create the first invoice for this patient"
+msgstr "إنشاء الفاتورة الأولى لهذا المريض"
+
+msgid "Add New Visit"
+msgstr "إضافة زيارة جديدة"
+
+msgid "Brief description of services provided"
+msgstr "وصف مختصر للخدمات المقدمة"
+
+msgid "Detailed notes about the visit"
+msgstr "ملاحظات مفصلة حول الزيارة"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Save Visit"
+msgstr "حفظ الزيارة"
+
+msgid "Create New Invoice"
+msgstr "إنشاء فاتورة جديدة"
+
+msgid "Select Services"
+msgstr "اختيار الخدمات"
+
+msgid "Please select at least one service"
+msgstr "يرجى اختيار خدمة واحدة على الأقل"
+
+msgid "Amount"
+msgstr "المبلغ"
+
+msgid "Maximum"
+msgstr "الحد الأقصى"
+
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+msgid "Cash"
+msgstr "نقد"
+
+msgid "Credit/Debit Card"
+msgstr "بطاقة ائتمان/خصم"
+
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+msgid "Check"
+msgstr "شيك"
+
+msgid "Record Payment"
+msgstr "تسجيل الدفعة"
+
+msgid "Error creating invoice"
+msgstr "خطأ في إنشاء الفاتورة"
+
+msgid "Error processing request"
+msgstr "خطأ في معالجة الطلب"
+
+msgid "Finance Dashboard"
+msgstr "لوحة المالية"
+
+msgid "Track revenue, payments, and outstanding invoices"
+msgstr "تتبع الإيرادات والمدفوعات والفواتير المعلقة"
+
+msgid "Export CSV"
+msgstr "تصدير CSV"
+
+msgid "Monthly Revenue"
+msgstr "الإيرادات الشهرية"
+
+msgid "Summary"
+msgstr "الملخص"
+
+msgid "Total Revenue"
+msgstr "إجمالي الإيرادات"
+
+msgid "Outstanding Invoices"
+msgstr "الفواتير المعلقة"
+
+msgid "Outstanding Amount"
+msgstr "المبلغ المعلق"
+
+msgid "Patient"
+msgstr "المريض"
+
+msgid "Paid Amount"
+msgstr "المبلغ المدفوع"
+
+msgid "Balance"
+msgstr "الرصيد"
+
+msgid "All invoices are paid!"
+msgstr "تم دفع جميع الفواتير!"
+
+msgid "No outstanding invoices at the moment."
+msgstr "لا توجد فواتير معلقة في الوقت الحالي."
+
+msgid "Error processing payment"
+msgstr "خطأ في معالجة الدفعة"
+
+msgid "No data to export"
+msgstr "لا توجد بيانات للتصدير"
+
+msgid "Finance report exported successfully"
+msgstr "تم تصدير التقرير المالي بنجاح"
+
+msgid "Appointment Confirmed"
+msgstr "تم تأكيد الموعد"
+
+msgid "Your appointment has been successfully booked!"
+msgstr "تم حجز موعدك بنجاح!"
+
+msgid "Please save the details below for your records"
+msgstr "يرجى حفظ التفاصيل أدناه لسجلاتك"
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Appointment Reference"
+msgstr "مرجع الموعد"
+
+msgid "Please reference this number when calling the clinic"
+msgstr "يرجى الإشارة إلى هذا الرقم عند الاتصال بالعيادة"
+
+msgid "Additional Notes"
+msgstr "ملاحظات إضافية"
+
+msgid "Important Information"
+msgstr "معلومات مهمة"
+
+msgid "Please arrive 15 minutes before your appointment time"
+msgstr "يرجى الوصول قبل 15 دقيقة من موعدك"
+
+msgid "Bring a valid ID and any relevant medical records"
+msgstr "أحضر هوية صالحة وأي سجلات طبية ذات صلة"
+
+msgid "If you need to reschedule, please call us at least 24 hours in advance"
+msgstr "إذا كنت بحاجة إلى إعادة الجدولة، يرجى الاتصال بنا قبل 24 ساعة على الأقل"
+
+msgid "Late arrivals may result in appointment rescheduling"
+msgstr "قد يؤدي التأخير إلى إعادة جدولة الموعد"
+
+msgid "Clinic Contact Information"
+msgstr "معلومات الاتصال بالعيادة"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "123 Medical Street, Kuwait City"
+msgstr "شارع الطبي 123، مدينة الكويت"
+
+msgid "Print Details"
+msgstr "طباعة التفاصيل"
+
+msgid "Book Another Appointment"
+msgstr "حجز موعد آخر"
+
+msgid "Back to Home"
+msgstr "العودة للرئيسية"
+
+msgid "This appointment has been automatically added to the clinic calendar"
+msgstr "تم إضافة هذا الموعد تلقائياً إلى تقويم العيادة"
+
+msgid "Appointment confirmed successfully!"
+msgstr "تم تأكيد الموعد بنجاح!"
+
+msgid "Appointment Confirmation"
+msgstr "تأكيد الموعد"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Enter your username"
+msgstr "أدخل اسم المستخدم"
+
+msgid "Enter your password"
+msgstr "أدخل كلمة المرور"
+
+msgid "Login"
+msgstr "تسجيل دخول"
+
+msgid "Authorized staff only"
+msgstr "للموظفين المصرح لهم فقط"
+
+msgid "Contact administrator for access"
+msgstr "اتصل بالمدير للحصول على إذن الدخول"
+
+msgid "Demo Credentials"
+msgstr "بيانات تجريبية"
+
+msgid "(Change in production via environment variables)"
+msgstr "(يتم تغييرها في الإنتاج عبر متغيرات البيئة)"
+
+msgid "Logging in..."
+msgstr "جاري تسجيل الدخول..."

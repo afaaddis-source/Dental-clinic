@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Staff Login') }} - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow">
+            <div class="card-header text-center bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-md me-2"></i>{{ _('Staff Login') }}
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">{{ _('Username') }}</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="username" 
+                                   name="username" 
+                                   required
+                                   autocomplete="username"
+                                   placeholder="{{ _('Enter your username') }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label">{{ _('Password') }}</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" 
+                                   class="form-control" 
+                                   id="password" 
+                                   name="password" 
+                                   required
+                                   autocomplete="current-password"
+                                   placeholder="{{ _('Enter your password') }}">
+                            <button class="btn btn-outline-secondary" 
+                                    type="button" 
+                                    id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>{{ _('Login') }}
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <small class="text-muted">
+                        {{ _('Authorized staff only') }}<br>
+                        {{ _('Contact administrator for access') }}
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Demo Credentials Info -->
+        <div class="card mt-3 border-info">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle me-1"></i>{{ _('Demo Credentials') }}
+                </h6>
+            </div>
+            <div class="card-body">
+                <p class="mb-2"><strong>{{ _('Username') }}:</strong> admin</p>
+                <p class="mb-0"><strong>{{ _('Password') }}:</strong> admin123</p>
+                <small class="text-muted">{{ _('(Change in production via environment variables)') }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Background decoration -->
+<div class="position-fixed top-0 start-0 w-100 h-100" style="z-index: -1; opacity: 0.05;">
+    <div class="d-flex align-items-center justify-content-center h-100">
+        <i class="fas fa-tooth" style="font-size: 20rem; color: var(--primary);"></i>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Password toggle functionality
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordInput = document.getElementById('password');
+    const icon = this.querySelector('i');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+});
+
+// Auto-focus username field
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('username').focus();
+});
+
+// Enhanced form submission with loading state
+document.querySelector('form').addEventListener('submit', function(e) {
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>{{ _("Logging in...") }}';
+    
+    // Re-enable button after 3 seconds to prevent getting stuck
+    setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    }, 3000);
+});
+
+// Add subtle animations
+document.addEventListener('DOMContentLoaded', function() {
+    const card = document.querySelector('.card');
+    card.style.transform = 'translateY(20px)';
+    card.style.opacity = '0';
+    card.style.transition = 'all 0.3s ease';
+    
+    setTimeout(() => {
+        card.style.transform = 'translateY(0)';
+        card.style.opacity = '1';
+    }, 100);
+});
+</script>
+{% endblock %}
