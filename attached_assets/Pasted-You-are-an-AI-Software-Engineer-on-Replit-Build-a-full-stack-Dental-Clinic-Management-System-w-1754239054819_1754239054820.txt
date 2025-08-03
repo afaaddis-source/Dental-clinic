@@ -1,0 +1,137 @@
+You are an AI Software Engineer on Replit.
+Build a full-stack **Dental Clinic Management System** with the specs below.
+
+────────────────────────────────────────
+STACK
+────────────────────────────────────────
+• Node.js 20 + Express 4 + EJS templates.  
+• SQLite (via `better-sqlite3`) stored in `/db/clinic.db`.  
+• ORM-like helper in `models/*.js` (patients, appointments, invoices, payments, services).  
+• Bootstrap 5 CDN, CSS vars: `--primary:#0066CC`, `--accent:#00CC99`.  
+• i18n: `i18next` + `i18next-fs-backend` (en/ar) + RTL switch.  
+• Auth: simple session login for staff (`express-session`).
+
+────────────────────────────────────────
+FOLDER LAYOUT
+────────────────────────────────────────
+├── package.json
+├── .env            # ADMIN_PASSWORD, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, CALENDAR_ID
+├── /db/seed.sql    # initial schema + seed data
+├── /models         # *.js wrappers around better-sqlite3
+├── /public
+│   ├── /css/site.css
+│   ├── /img  (logo-temp.svg, icons…)
+│   └── /js/app.js
+├── /locales        # en.json, ar.json
+├── /views
+│   ├── layout.ejs
+│   ├── dashboard.ejs
+│   ├── booking.ejs
+│   ├── patient.ejs
+│   ├── finance.ejs
+│   ├── confirm.ejs
+│   └── login.ejs
+└── server.js
+
+────────────────────────────────────────
+DATABASE SCHEMA (SQLite)
+────────────────────────────────────────
+patients(id INTEGER PK, civil_id TEXT UNIQUE, full_name TEXT,
+         phone TEXT, dob TEXT, gender TEXT, created_at DATETIME)
+services(id INTEGER PK, name_en TEXT, name_ar TEXT, price REAL)
+appointments(id INTEGER PK, patient_id FK, service_id FK,
+             start DATETIME, end DATETIME, notes TEXT,
+             gcal_event_id TEXT)
+visits(id INTEGER PK, patient_id FK, visit_date DATETIME,
+       service_summary TEXT, doctor_notes TEXT)
+invoices(id INTEGER PK, patient_id FK, total REAL,
+         status TEXT CHECK(status IN ('UNPAID','PARTIAL','PAID')),
+         issued_at DATETIME)
+payments(id INTEGER PK, invoice_id FK, amount REAL,
+         paid_at DATETIME, method TEXT)
+
+────────────────────────────────────────
+CORE FEATURES
+────────────────────────────────────────
+1️⃣ **Booking flow** (`/booking`)  
+   • Step 1: user enters Civil ID → AJAX `/api/patient/lookup`.  
+     – If exists, pre-fill name & phone.  
+     – If new, show “Create patient” fields.  
+   • Step 2: choose service, date, 30-min slot (09:00-21:00, Sat-Thu).  
+   • POST `/api/appointments`  
+     – Insert patient row if new.  
+     – Check slot availability in DB; if free, insert appointment and create Google Calendar event, storing `gcal_event_id`.  
+   • Redirect `/confirm/:id`.
+
+2️⃣ **Patient profile** (`/patient/:id`)  
+   • Tabs: Info │ Visits │ Invoices.  
+   • “Add Visit” button opens modal → record procedure summary & notes (saved to `visits`).  
+   • “Create Invoice” lets staff select services rendered → auto-sum price → save invoice + line items.
+
+3️⃣ **Finance dashboard** (`/finance`)  
+   • Table of outstanding invoices with action “Add Payment”.  
+   • Charts: revenue by month, unpaid balance.  
+   • Export CSV.
+
+4️⃣ **Admin dashboard** (`/dashboard`)  
+   • Today’s appointments, quick search by civil ID, stats.
+
+5️⃣ **Auth**  
+   • Staff login at `/login` against password hashed in `.env:ADMIN_PASSWORD`.  
+   • Session middleware protects `/dashboard`, `/patient/*`, `/finance`, `/api/*` (except booking).
+
+────────────────────────────────────────
+API ENDPOINTS (JSON)
+────────────────────────────────────────
+GET  /api/patient/lookup?civil_id=xxxx  
+POST /api/patients                {civil_id,name,phone,…}
+POST /api/appointments            {patient_id,service_id,start}
+POST /api/visits                  {patient_id, …}
+POST /api/invoices                {patient_id, services:[id]}
+POST /api/payments                {invoice_id, amount}
+GET  /api/stats/revenue?month=…
+
+────────────────────────────────────────
+GOOGLE CALENDAR INTEGRATION
+────────────────────────────────────────
+• On appointment create: insert event under `CALENDAR_ID`, summary `${service} — ${patient_name}`.  
+• On appointment delete/update (optional): sync to Google.  
+• Use OAuth 2 Web client (redirect `/oauth2callback`) OR service account (simpler).
+
+────────────────────────────────────────
+SEED DATA
+────────────────────────────────────────
+/db/seed.sql inserts:
+  • default services (scaling 15, whitening 150, root canal 90 …)
+  • one admin user hashed password
+  • sample patient & appointment.
+
+────────────────────────────────────────
+DEPENDENCIES
+────────────────────────────────────────
+npm i express ejs better-sqlite3 moment-timezone dotenv googleapis
+       i18next i18next-fs-backend cookie-parser express-session
+       bcryptjs axios bootstrap
+
+────────────────────────────────────────
+STYLE & UX
+────────────────────────────────────────
+• Re-use colours `--primary` & `--accent` for buttons, links, progress bars.  
+• Fonts: Google ‘Poppins’ + ‘Cairo’.  
+• RTL stylesheet auto-loaded when `dir="rtl"`.  
+• Responsive tables (Bootstrap). Toasts for success/error.
+
+────────────────────────────────────────
+README (auto-generate)
+────────────────────────────────────────
+Explain:
+1. How to seed DB (`npm run seed`)  
+2. How to set secrets in Replit.  
+3. How to obtain Google credentials.  
+4. How to add new services.  
+5. Backup strategy: copy `/db/clinic.db` nightly.
+
+────────────────────────────────────────
+DELIVERABLE
+────────────────────────────────────────
+Full codebase runnable on Replit with `npm start`, seeded SQLite DB, bilingual UI, booking -> patient file creation, visit tracking, invoices & payments, finance analytics, Google Calendar sync, fully styled with the specified colour palette.
